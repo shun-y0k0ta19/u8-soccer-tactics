@@ -109,7 +109,7 @@ header h1{font-size:clamp(17px,2.1vw,27px);margin:0;line-height:1.25}
 <header><h1 id="formatTitle">8人サッカー｜守りから シュートへ</h1><a id="formatLink" href="./3on3/">3対3へ</a></header>
 <div class="mobile"><label for="pattern" class="sr-only">問題を えらぶ</label><select id="pattern" aria-label="問題を えらぶ"></select></div>
 <div class="layout">
-<aside class="side" aria-label="問題リスト"><div class="side-head"><h2>問題<span id="lessonCount"></span></h2><div class="jump-links" id="jumpLinks"><button type="button" id="throwJump">▶ スローイン（4問）</button><button type="button" id="runBehindJump">▶ 相手の 後ろへ（3問）</button><button type="button" id="buildupJump">▶ CBから パス（7問）</button><button type="button" id="transitionJump">▶ ボールを 取ったら（4問）</button> <button type="button" id="kickJump">▶ ゴールキック・パント（3問）</button> <button type="button" id="sideJump">▶ 外を 使う（9問）</button><button type="button" id="finishJump">▶ 中盤から シュート</button></div></div><div id="patterns" tabindex="0" aria-label="問題を えらぶ"></div></aside>
+<aside class="side" aria-label="問題リスト"><div class="side-head"><h2>問題<span id="lessonCount"></span></h2><div class="jump-links" id="jumpLinks"><button type="button" id="throwJump">▶ スローイン（4問）</button><button type="button" id="runBehindJump">▶ 相手の 後ろへ（3問）</button><button type="button" id="buildupJump">▶ CBから パス（7問）</button><button type="button" id="transitionJump">▶ ボールを 取ったら（4問）</button> <button type="button" id="kickJump">▶ ゴールキック・パント（3問）</button> <button type="button" id="sideJump">▶ 外を 使う（9問）</button></div></div><div id="patterns" tabindex="0" aria-label="問題を えらぶ"></div></aside>
 <section class="panel"><div class="field-area" aria-label="フィールドと再生操作"><div class="pitchwrap">
 <svg id="pitch" class="pitch" viewBox="0 0 390 515" role="img" aria-label="8人対8人のサッカーコートと守備ライン。上が攻撃方向。">
 <defs>
@@ -197,8 +197,8 @@ const runBehindCases=[31,32,33];
 const buildupCases=[34,35,36,37,38,39,40];
 const continuationPaths={};
 const sourceByFinish=new Map(Object.entries(continuationPaths).flatMap(([source,numbers])=>numbers.map(number=>[number,Number(source)])));
-const finishingCases=Object.values(continuationPaths).flat().sort((a,b)=>a-b).map(number=>number-1);
-$('lessonCount').textContent=' · 全'+cases.length+'問';
+const finishingCases=Object.values(continuationPaths).flat().sort((a,b)=>a-b).map(number=>number-1).filter(i=>!cases[i].linkedOnly);
+$('lessonCount').textContent=' · 全'+cases.filter(lesson=>!lesson.linkedOnly).length+'問';
 const patternGroups=smallSide?[['CBから シュートまで',cases.map((_,i)=>i)]]:[['スローイン',throwInCases],['外を 使う',sideAttackCases],['相手の 後ろへ',runBehindCases],['CBから パス',buildupCases],['中盤からシュート',finishingCases]];
 function addPattern(index,optionList,buttonList){
  const lesson=cases[index], title=(index+1)+'. '+lesson.child.title;
@@ -208,6 +208,7 @@ function addPattern(index,optionList,buttonList){
  button.onclick=()=>load(index);buttonList.append(button);buttons[index]=button;
 }
 for(let i=0;i<cases.length;i++){
+ if(cases[i].linkedOnly)continue;
  const entry=patternGroups.find(([,indices])=>indices.includes(i));
  if(!entry){
   addPattern(i,$('pattern'),$('patterns'));
@@ -425,10 +426,11 @@ function load(i){
   item.append(link);return item
  });
  $('continuationLinks').replaceChildren(...links);
- $('pattern').value=i;$('title').textContent=(i+1)+'. '+P().child.title;
+ const menuIndex=P().linkedOnly?parent-1:i;
+ $('pattern').value=menuIndex;$('title').textContent=(i+1)+'. '+P().child.title;
  $('coach').open=false;$('coachIntro').textContent=P().title+'。 '+P().sub;$('coachDecision').textContent=P().why;
- buttons.forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',j===i)});
- const nav=$('patterns'),btn=buttons[i];if(btn&&nav.clientHeight){const top=btn.offsetTop-nav.offsetTop;if(top<nav.scrollTop||top+btn.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=Math.max(0,top-nav.clientHeight/3)}render()
+ buttons.forEach((b,j)=>{b.classList.toggle('active',j===menuIndex);b.setAttribute('aria-pressed',j===menuIndex)});
+ const nav=$('patterns'),btn=buttons[menuIndex];if(btn&&nav.clientHeight){const top=btn.offsetTop-nav.offsetTop;if(top<nav.scrollTop||top+btn.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=Math.max(0,top-nav.clientHeight/3)}render()
 }
 $('play').onclick=()=>{
  if(playing){pause();render();return}
@@ -439,7 +441,7 @@ $('play').onclick=()=>{
 function setCompare(mode){pause();$('details').scrollTop=0;comparison=mode;t=0;question=false;revealed=false;positionMode=false;pausedThisRun=mode!==null;shown='';makeStepList();render()}
 $('compareGood').onclick=()=>setCompare(null);$('compareBad').onclick=()=>setCompare('lowLine');$('compareRush').onclick=()=>setCompare('rush');
 $('restart').onclick=()=>comparison?setCompare(comparison):load(caseIndex);
-$('throwJump').onclick=()=>load(throwInCases[0]);$('runBehindJump').onclick=()=>load(runBehindCases[0]);$('buildupJump').onclick=()=>load(buildupCases[0]);$('transitionJump').onclick=()=>load(13);$('kickJump').onclick=()=>load(17);$('sideJump').onclick=()=>load(20);$('finishJump').onclick=()=>load(finishingCases[0]);
+$('throwJump').onclick=()=>load(throwInCases[0]);$('runBehindJump').onclick=()=>load(runBehindCases[0]);$('buildupJump').onclick=()=>load(buildupCases[0]);$('transitionJump').onclick=()=>load(13);$('kickJump').onclick=()=>load(17);$('sideJump').onclick=()=>load(20);
 $('prev').onclick=()=>{pause();$('details').scrollTop=0;question=false;revealed=false;t=Math.max(0,Math.ceil(t)-1);pausedThisRun=t>pauseAt();shown='';render()};
 $('next').onclick=()=>{pause();if(!comparison&&!question&&$('auto').checked&&!pausedThisRun&&t<=pauseAt()&&Math.floor(t)+1>=pauseAt()){openQuestion();return}if(question)$('details').scrollTop=0;question=false;revealed=false;t=Math.min(total(),Math.floor(t)+1);shown='';render()};
 $('progress').oninput=e=>{pause();$('details').scrollTop=0;question=false;revealed=false;t=Number(e.target.value)/1000*total();pausedThisRun=t>pauseAt();shown='';render()};
