@@ -85,10 +85,12 @@ header h1{font-size:clamp(17px,2.1vw,27px);margin:0;line-height:1.25}
  .controls .toolbar button{min-height:34px}
  header h1{font-size:15px}
 }
-#continuation{margin:8px 0;padding:8px 10px;background:#eaf5ed;border:1px solid #b0d1ba;border-radius:8px}
-#continuation h3{font-size:inherit;margin:0 0 3px}
-#continuation ul{list-style:none;margin:0;padding:0}
-#continuation a{display:block;padding:5px 0;color:#194c31;font-weight:700;text-underline-offset:3px}
+#continuation{flex:none;margin:5px 0 0;padding:5px 8px;background:#eaf5ed;border:1px solid #b0d1ba;border-radius:8px}
+#continuation h3{font-size:14px;margin:0 0 3px}
+#continuation ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+#continuation li{flex:1;min-width:0}
+.setup-link{color:#194c31;font-size:14px;text-underline-offset:3px}
+#continuation a{display:block;min-height:40px;padding:6px;background:#fff;border:1px solid #91ba9f;border-radius:6px;color:#194c31;font-size:14px;font-weight:700;text-underline-offset:3px}
 .stage{font-weight:700;font-size:clamp(16px,2vw,23px);padding:9px 11px;margin:4px 0 9px}
 .quiz h3{font-size:clamp(16px,1.8vw,21px)}
 .quiz .answers button{font-size:clamp(14px,1.6vw,18px);min-height:42px}
@@ -107,7 +109,7 @@ header h1{font-size:clamp(17px,2.1vw,27px);margin:0;line-height:1.25}
 <header><h1 id="formatTitle">8人サッカー｜守りから シュートへ</h1><a id="formatLink" href="./3on3/">3対3へ</a></header>
 <div class="mobile"><label for="pattern" class="sr-only">問題を えらぶ</label><select id="pattern" aria-label="問題を えらぶ"></select></div>
 <div class="layout">
-<aside class="side" aria-label="問題リスト"><div class="side-head"><h2>問題<span id="lessonCount"></span></h2><div class="jump-links" id="jumpLinks"><button type="button" id="throwJump">▶ スローイン（4問）</button><button type="button" id="runBehindJump">▶ 相手の 後ろへ（3問）</button><button type="button" id="buildupJump">▶ CBから パス（7問）</button><button type="button" id="transitionJump">▶ ボールを 取ったら（4問）</button> <button type="button" id="kickJump">▶ ゴールキック・パント（3問）</button> <button type="button" id="sideJump">▶ 外を 使う（9問）</button></div></div><div id="patterns" tabindex="0" aria-label="問題を えらぶ"></div></aside>
+<aside class="side" aria-label="問題リスト"><div class="side-head"><h2>問題<span id="lessonCount"></span></h2><div class="jump-links" id="jumpLinks"><button type="button" id="throwJump">▶ スローイン（4問）</button><button type="button" id="runBehindJump">▶ 相手の 後ろへ（3問）</button><button type="button" id="buildupJump">▶ CBから パス（7問）</button><button type="button" id="transitionJump">▶ ボールを 取ったら（4問）</button> <button type="button" id="kickJump">▶ ゴールキック・パント（3問）</button> <button type="button" id="sideJump">▶ 外を 使う（9問）</button><button type="button" id="finishJump">▶ 中盤から シュート</button></div></div><div id="patterns" tabindex="0" aria-label="問題を えらぶ"></div></aside>
 <section class="panel"><div class="field-area" aria-label="フィールドと再生操作"><div class="pitchwrap">
 <svg id="pitch" class="pitch" viewBox="0 0 390 515" role="img" aria-label="8人対8人のサッカーコートと守備ライン。上が攻撃方向。">
 <defs>
@@ -128,9 +130,10 @@ header h1{font-size:clamp(17px,2.1vw,27px);margin:0;line-height:1.25}
 <div id="offsideHint" class="intro" style="text-align:center;min-height:20px;color:#225c3c;font-weight:600"></div><div class="controls"><div class="toolbar row" id="compareBar" role="group" aria-label="動きの比較" hidden><button type="button" id="compareGood">問題の 例</button><button type="button" id="compareBad">ラインが ひくいと</button><button type="button" id="compareRush">前へ 急いだら</button></div><div class="toolbar row"><button id="restart">↺ はじめから</button><button class="primary" id="play">▶ 見る</button><button id="prev">◀ 前の動き</button><button id="next">次の動き ▶</button></div>
 <div class="range"><label for="progress">見る 場所</label><input id="progress" type="range" min="0" max="1000" value="0" step="1"><label for="speed">速さ</label><select id="speed"><option value=".65">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.5">速い</option><option value="2">2倍</option></select></div>
 <label class="check"><input type="checkbox" id="auto" checked>問題で 止まる</label>
-</div></div><div class="detail-area" id="details" tabindex="0" aria-label="問題と解説"><h2 id="title" tabindex="-1"></h2>
+</div>
+<nav id="continuation" aria-label="この後の シュート" hidden><h3>この後の シュート</h3><ul id="continuationLinks"></ul></nav>
+</div><div class="detail-area" id="details" tabindex="0" aria-label="問題と解説"><h2 id="title" tabindex="-1"></h2><a id="returnToSetup" class="setup-link" hidden></a>
 <div class="stage" id="stage" aria-live="polite"></div>
-<nav id="continuation" aria-label="この後の 問題" hidden><h3>この後の 問題</h3><ul id="continuationLinks"></ul></nav>
 <div id="quiz" class="quiz" hidden>
 <h3 id="question"></h3>
 <div class="answers" id="answers"></div>
@@ -193,7 +196,8 @@ const sideAttackCases=[20,21,28,22,29,30,23,24,25];
 const runBehindCases=[31,32,33];
 const buildupCases=[34,35,36,37,38,39,40];
 const continuationPaths={};
-const finishingCases=Object.values(continuationPaths).flat().map(number=>number-1);
+const sourceByFinish=new Map(Object.entries(continuationPaths).flatMap(([source,numbers])=>numbers.map(number=>[number,Number(source)])));
+const finishingCases=Object.values(continuationPaths).flat().sort((a,b)=>a-b).map(number=>number-1);
 $('lessonCount').textContent=' · 全'+cases.length+'問';
 const patternGroups=smallSide?[['CBから シュートまで',cases.map((_,i)=>i)]]:[['スローイン',throwInCases],['外を 使う',sideAttackCases],['相手の 後ろへ',runBehindCases],['CBから パス',buildupCases],['中盤からシュート',finishingCases]];
 function addPattern(index,optionList,buttonList){
@@ -407,13 +411,17 @@ function load(i){
   b.textContent=isTransition()?letters[j]+(label?' '+label:''):options[j][1]
  });
  makeStepList();
+ const parent=sourceByFinish.get(i+1),returnLink=$('returnToSetup');
+ returnLink.hidden=!parent;
+ if(parent){
+  returnLink.href='#lesson-'+parent+'-end';
+  returnLink.textContent='← '+parent+'問目の 終わりへ';
+  returnLink.onclick=followLessonLink
+ }
  const links=(continuationPaths[i+1]||[]).map(number=>{
   const item=document.createElement('li'),link=document.createElement('a');
   link.href='#lesson-'+number;link.textContent=number+'. '+cases[number-1].child.title;
-  link.onclick=event=>{
-   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-   event.preventDefault();location.hash='lesson-'+number;load(number-1);$('title').focus()
-  };
+  link.onclick=followLessonLink;
   item.append(link);return item
  });
  $('continuationLinks').replaceChildren(...links);
@@ -431,19 +439,34 @@ $('play').onclick=()=>{
 function setCompare(mode){pause();$('details').scrollTop=0;comparison=mode;t=0;question=false;revealed=false;positionMode=false;pausedThisRun=mode!==null;shown='';makeStepList();render()}
 $('compareGood').onclick=()=>setCompare(null);$('compareBad').onclick=()=>setCompare('lowLine');$('compareRush').onclick=()=>setCompare('rush');
 $('restart').onclick=()=>comparison?setCompare(comparison):load(caseIndex);
-$('throwJump').onclick=()=>load(throwInCases[0]);$('runBehindJump').onclick=()=>load(runBehindCases[0]);$('buildupJump').onclick=()=>load(buildupCases[0]);$('transitionJump').onclick=()=>load(13);$('kickJump').onclick=()=>load(17);$('sideJump').onclick=()=>load(20);
+$('throwJump').onclick=()=>load(throwInCases[0]);$('runBehindJump').onclick=()=>load(runBehindCases[0]);$('buildupJump').onclick=()=>load(buildupCases[0]);$('transitionJump').onclick=()=>load(13);$('kickJump').onclick=()=>load(17);$('sideJump').onclick=()=>load(20);$('finishJump').onclick=()=>load(finishingCases[0]);
 $('prev').onclick=()=>{pause();$('details').scrollTop=0;question=false;revealed=false;t=Math.max(0,Math.ceil(t)-1);pausedThisRun=t>pauseAt();shown='';render()};
 $('next').onclick=()=>{pause();if(!comparison&&!question&&$('auto').checked&&!pausedThisRun&&t<=pauseAt()&&Math.floor(t)+1>=pauseAt()){openQuestion();return}if(question)$('details').scrollTop=0;question=false;revealed=false;t=Math.min(total(),Math.floor(t)+1);shown='';render()};
 $('progress').oninput=e=>{pause();$('details').scrollTop=0;question=false;revealed=false;t=Number(e.target.value)/1000*total();pausedThisRun=t>pauseAt();shown='';render()};
 $('pattern').onchange=e=>load(Number(e.target.value));
 $('auto').onchange=()=>{question=false;revealed=false;shown='';render()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();render()}});
-function linkedLesson(){
- const number=Number(location.hash.match(/^#lesson-(\d+)$/)?.[1]);
- return Number.isInteger(number)&&number>=1&&number<=cases.length?number-1:null
+function followLessonLink(event){
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const fragment=event.currentTarget.hash;
+ location.hash=fragment;
+ loadLinkedLesson(true);
+ (fragment.endsWith('-end')?$('continuationLinks').querySelector('a'):$('title')).focus()
 }
-window.addEventListener('hashchange',()=>{const i=linkedLesson();if(i!==null&&i!==caseIndex)load(i)});
-load(linkedLesson()??0);
+function loadLinkedLesson(force=false){
+ const match=location.hash.match(/^#lesson-(\d+)(-end)?$/);
+ const number=Number(match?.[1]);
+ if(number>=1&&number<=cases.length){
+  if(force===true||number-1!==caseIndex||match[2]&&(t!==total()||comparison!==null))load(number-1);
+  if(match[2]&&continuationPaths[number]){t=total();pausedThisRun=true;render()}
+  return true
+ }
+ return false
+}
+load(0);
+loadLinkedLesson();
+window.addEventListener('hashchange',loadLinkedLesson);
 </script>
 </body>
 </html>
