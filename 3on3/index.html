@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8人サッカー｜守りから シュートへ</title>
+<style>
+:root{--paper:#f0f4f1;--ink:#152c22;--muted:#52665c;--blue:#1c65d7;--red:#d83c49;--green:#276443}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans",sans-serif}main{max-width:1150px;margin:auto;padding:18px}h1{font-size:clamp(23px,3.3vw,32px);margin:0 0 5px}p{margin:0}header p{font-size:14px;color:var(--muted);margin-bottom:18px}header #transitionJump,header #kickJump,header #sideJump{margin:0 0 12px;background:#225c3c;color:#fff;border-color:#225c3c}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px}.side,.panel{background:white;border-radius:15px;padding:14px;box-shadow:0 3px 15px #1939200d}.side h2{font-size:15px;margin:0 0 12px}.side button{display:block;width:100%;margin:6px 0;text-align:left;font-weight:600;line-height:1.3}.side button.active{color:white;background:#225c3c;border-color:#225c3c}.side button small{display:block;color:inherit;opacity:.85;margin-top:3px;font-weight:400}button,select,input{font:inherit}button{cursor:pointer;background:#f5f8f6;color:var(--ink);border:1px solid #cbd9d1;border-radius:9px;padding:9px 11px;min-height:44px;font-weight:600}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4d9aff;outline-offset:2px}button:disabled{cursor:default;opacity:.4}.primary{background:#225c3c;color:white;border-color:#225c3c}.mobile{display:none}.panel h2{margin:0;font-size:clamp(18px,3vw,24px)}.intro{color:var(--muted);font-size:13px;line-height:1.55;margin:6px 0}.stage{background:#f0f6ff;border-left:4px solid var(--blue);padding:10px 12px;border-radius:8px;line-height:1.5;font-size:15px;min-height:62px}.pitchwrap{max-width:460px;margin:auto;width:100%;position:relative}.pitch{display:block;width:100%;height:auto;max-height:60vh}.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}.legend{font-size:12px;line-height:1.8;margin:6px 0;color:var(--muted)}.dot{display:inline-block;border-radius:50%;height:12px;width:12px;vertical-align:-1px;margin-right:3px}.quiz{background:#eef5fc;border-radius:10px;padding:12px;margin:8px 0}.quiz h3{font-size:17px;margin:0 0 9px}.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.answers button{padding:9px 4px}.answers button.selected.good{color:#fff;background:#225c3c;border-color:#225c3c}.answers button.selected.caution{color:white;background:#966019;border-color:#966019}.feedback{margin:8px 0;line-height:1.65;font-size:14px;min-height:0}.target{background:#fff9da;border:1px solid #dfc459;border-radius:7px;padding:9px;margin:8px 0;font-size:14px;line-height:1.5}.toolbar{justify-content:center;margin-top:10px}.range{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}.range input{flex:1;min-width:55px;accent-color:#225c3c}.check{display:block;text-align:center;font-size:13px;margin:9px 0}.check input{width:17px;height:17px;vertical-align:-3px;accent-color:#225c3c}.principles{margin-top:16px;font-size:13px;line-height:1.7;color:var(--muted)}.principles strong{color:var(--ink)}.principles a{color:#216345}.label{fill:#fff;font-weight:750;text-anchor:middle;dominant-baseline:central;font-size:10px;pointer-events:none}.redlabel{font-size:10px}.dfline{stroke:#a9d9ff;stroke-width:2.7;fill:none;stroke-dasharray:7 4}.targetline{stroke:#ffdc62;stroke-width:2.5;stroke-dasharray:5 4}.moveBlue{stroke:#9dcaff;stroke-width:2;stroke-dasharray:5 3;fill:none}.moveRed{stroke:#ffb28a;stroke-width:1.8;stroke-dasharray:5 3;fill:none}.moveBall{stroke:#ffe36e;stroke-width:2.5;fill:none}.airBall{stroke-dasharray:4 3}.fieldtext{fill:#d8f1df;font-size:10px;text-anchor:middle;opacity:.85}footer{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.65}footer a{color:#245d40}@media(max-width:760px){main{padding:10px}.layout{display:block}.side{display:none}.mobile{display:block;margin-bottom:12px}.mobile select{background:white;border:1px solid #b9c9be;border-radius:8px;padding:12px;width:100%;font-size:16px;color:var(--ink)}.panel{padding:11px}.pitch{max-height:none}.toolbar button{flex:1 1 42%}.stage{min-height:64px}.answers{gap:6px}}
+
+/* Independent navigation and explanation panes; the pitch and controls never scroll. */
+html,body{height:100%;overflow:hidden}
+main{max-width:1600px;width:100%;height:100vh;height:100dvh;padding:10px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#formatLink{flex:none;color:#194c31;font-weight:700;font-size:14px;padding:4px 8px}
+header h1{font-size:clamp(17px,2.1vw,27px);margin:0;line-height:1.25}
+.layout{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(195px,245px) minmax(0,1fr);gap:10px;overflow:hidden}
+.side{min-height:0;display:flex;flex-direction:column;padding:12px;overflow:hidden}
+.side-head{flex:none;padding-bottom:9px;border-bottom:1px solid #dce6df}
+.side h2{margin:0 0 8px;font-size:15px}
+.jump-links{display:grid;gap:4px}
+#jumpLinks[hidden]{display:none}
+.side .jump-links button{margin:0;min-height:32px;padding:6px 8px;font-size:12px;line-height:1.3;color:#225c3c;background:#eef6f0;border-color:#c5ddd0}
+#patterns{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:4px 5px 8px 0}
+#patterns button{margin:6px 0;font-size:14px}
+.pattern-group{margin:8px 0;padding-left:7px;border-left:2px solid #b9d3c4}
+.pattern-group h3{margin:3px 0;font-size:13px;color:var(--muted)}
+.panel{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:12px;overflow:hidden;padding:12px}
+.field-area{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:hidden}
+.pitchwrap{width:100%;max-width:none;min-height:0;flex:1 1 auto;margin:0;display:flex;align-items:center;justify-content:center}
+.pitch{width:100%;height:100%;max-height:none;max-width:100%;display:block;object-fit:contain}
+#offsideHint{flex:none;margin:3px 0 1px;min-height:18px!important;line-height:1.3;font-size:12px}
+.controls{flex:0 0 auto;width:100%;border-top:1px solid #dce6df;padding-top:5px}
+.controls .toolbar{margin:4px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.controls #compareBar{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:5px;justify-content:stretch}
+.controls #compareBar[hidden],.controls #compareBar button[hidden]{display:none}
+.controls #compareBar:not([hidden]){display:grid!important}
+.controls .toolbar button{min-width:0;width:100%;font-size:12px;line-height:1.2;padding:7px 4px;min-height:42px;white-space:normal}
+.controls .range{margin:4px 0 0;gap:6px;min-height:33px;font-size:12px}
+.controls .range select{background:#fff;border:1px solid #cbd9d1;border-radius:6px;padding:4px;max-width:90px}
+.controls .range label{white-space:nowrap}
+.controls .check{margin:4px 0 0}
+.detail-area{position:relative;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:4px 7px 12px 12px;border-left:1px solid #dce6df}
+.detail-area h2{font-size:clamp(18px,1.8vw,24px);line-height:1.35}
+.detail-area .stage{min-height:0}
+.detail-area .legend{justify-content:flex-start;margin-top:14px}
+.detail-area .lesson-note{font-size:13px;line-height:1.6;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.mobile{flex:none}
+@media (max-width:900px){
+ main{padding:8px;gap:5px}
+ .layout{display:block}
+ .side{display:none}
+ .mobile{display:block;margin:0;min-width:0}
+ .mobile select{padding:8px;min-height:41px;background:white;border:1px solid #b9c9be;border-radius:8px;color:var(--ink);width:100%;font-size:16px}
+ .panel{height:100%;padding:8px}
+}
+@media (max-width:600px) and (orientation:portrait){
+ main{padding:6px;gap:5px}
+ header h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .panel{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,auto) minmax(0,1fr);gap:5px;padding:6px}
+ .field-area{width:100%;overflow:visible;justify-content:flex-start}
+ .pitchwrap{height:clamp(125px,38dvh,430px);flex:0 0 auto}
+ .pitch{height:100%;width:100%}
+ .detail-area{border-left:0;border-top:1px solid #dce6df;padding:8px 4px 10px}
+ .detail-area h2{font-size:17px}
+ .controls .toolbar{margin:3px 0;gap:4px}
+ .controls .toolbar button{min-height:39px;font-size:11.5px}
+ .controls .range{min-height:28px}
+ .controls .check{font-size:12px;margin:3px 0}
+ .detail-area .stage{font-size:14px}
+}
+@media (max-height:560px) and (orientation:landscape){
+ main{padding:5px;gap:3px}
+ header h1{font-size:16px}
+ .mobile select{min-height:30px;padding:4px}
+ .panel{padding:5px;gap:6px}
+ .controls .toolbar button{min-height:30px;padding:4px;font-size:11px}
+ .controls .range{margin-top:0;min-height:24px}
+ .controls .check{margin:1px 0;font-size:11px}
+ #offsideHint{min-height:14px!important;font-size:10px;margin:1px 0}
+ .controls{padding-top:2px}
+ .detail-area{padding:3px 4px 6px 7px}
+}
+@media (max-height:620px) and (max-width:600px) and (orientation:portrait){
+ .pitchwrap{height:30dvh}
+ .controls .toolbar button{min-height:34px}
+ header h1{font-size:15px}
+}
+#continuation{margin:8px 0;padding:8px 10px;background:#eaf5ed;border:1px solid #b0d1ba;border-radius:8px}
+#continuation h3{font-size:inherit;margin:0 0 3px}
+#continuation ul{list-style:none;margin:0;padding:0}
+#continuation a{display:block;padding:5px 0;color:#194c31;font-weight:700;text-underline-offset:3px}
+.stage{font-weight:700;font-size:clamp(16px,2vw,23px);padding:9px 11px;margin:4px 0 9px}
+.quiz h3{font-size:clamp(16px,1.8vw,21px)}
+.quiz .answers button{font-size:clamp(14px,1.6vw,18px);min-height:42px}
+.step-picker h3{font-size:15px;margin:12px 0 5px}
+#stepList{display:grid;gap:4px;list-style:none;padding:0;margin:0}
+#stepList button{width:100%;text-align:left;display:flex;gap:8px;align-items:center;min-height:34px;margin:0;padding:5px 9px}
+#stepList button span{color:#42624d;min-width:1.2em;font-variant-numeric:tabular-nums}
+#stepList [aria-current="step"]{background:#e3f2e8;border-color:#75a789;color:#16442c;font-weight:700}
+.coach-notes{margin-top:14px;border-top:1px solid #dce6df;padding:7px 0;font-size:13px;color:var(--muted)}
+.coach-notes summary{width:fit-content;cursor:pointer;padding:4px}
+@media (max-width:600px){#stepList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="formatTitle">8人サッカー｜守りから シュートへ</h1><a id="formatLink" href="./3on3/">3対3へ</a></header>
+<div class="mobile"><label for="pattern" class="sr-only">問題を えらぶ</label><select id="pattern" aria-label="問題を えらぶ"></select></div>
+<div class="layout">
+<aside class="side" aria-label="問題リスト"><div class="side-head"><h2>問題<span id="lessonCount"></span></h2><div class="jump-links" id="jumpLinks"><button type="button" id="throwJump">▶ スローイン（4問）</button><button type="button" id="runBehindJump">▶ 相手の 後ろへ（3問）</button><button type="button" id="buildupJump">▶ CBから パス（7問）</button><button type="button" id="transitionJump">▶ ボールを 取ったら（4問）</button> <button type="button" id="kickJump">▶ ゴールキック・パント（3問）</button> <button type="button" id="sideJump">▶ 外を 使う（9問）</button></div></div><div id="patterns" tabindex="0" aria-label="問題を えらぶ"></div></aside>
+<section class="panel"><div class="field-area" aria-label="フィールドと再生操作"><div class="pitchwrap">
+<svg id="pitch" class="pitch" viewBox="0 0 390 515" role="img" aria-label="8人対8人のサッカーコートと守備ライン。上が攻撃方向。">
+<defs>
+<marker id="bArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5" fill="#9dcaff"/></marker>
+<marker id="rArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5" fill="#ffb28a"/></marker>
+<marker id="ballArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5" fill="#ffe36e"/></marker>
+</defs>
+<rect x="25" y="25" width="340" height="462" fill="#237444"/>
+<g fill="#2b804d"><rect x="25" y="25" width="340" height="77"/><rect x="25" y="179" width="340" height="77"/><rect x="25" y="333" width="340" height="77"/></g>
+<g fill="none" stroke="#e6f3e8" stroke-width="1.4" opacity=".85"><rect x="25" y="25" width="340" height="462"/><path d="M25 256 H365 M100 25 V104 H290 V25 M100 487 V408 H290 V487 M151 25 V48 H239 V25 M151 487 V464 H239 V487"/><circle cx="195" cy="256" r="41"/><circle cx="195" cy="256" r="2" fill="#fff"/><path d="M33 25 A8 8 0 0 1 25 33 M357 25 A8 8 0 0 0 365 33 M25 479 A8 8 0 0 1 33 487 M365 479 A8 8 0 0 0 357 487"/></g>
+<g fill="#e0eee5" stroke="#28543b" stroke-width="1.5"><rect x="169" y="12" width="52" height="13"/><rect x="169" y="487" width="52" height="13"/></g>
+<text x="195" y="10" text-anchor="middle" font-size="10" fill="#234734">相手の ゴール ↑</text><text x="195" y="511" text-anchor="middle" font-size="10" fill="#234734">自分たちのゴール</text>
+<text x="58" y="252" class="fieldtext">ハーフライン</text>
+<g id="target"></g><g id="line"></g><g id="arrows"></g><g id="players"></g>
+<g id="ball"><circle id="ballAir" r="10" fill="none" stroke="#ffe36e" stroke-width="1.5" stroke-dasharray="2 2" visibility="hidden"/><circle r="5.4" fill="#fff" stroke="#1b2820" stroke-width="1.2"/><circle r="2" fill="#162a20"/></g>
+</svg>
+</div>
+<div id="offsideHint" class="intro" style="text-align:center;min-height:20px;color:#225c3c;font-weight:600"></div><div class="controls"><div class="toolbar row" id="compareBar" role="group" aria-label="動きの比較" hidden><button type="button" id="compareGood">問題の 例</button><button type="button" id="compareBad">ラインが ひくいと</button><button type="button" id="compareRush">前へ 急いだら</button></div><div class="toolbar row"><button id="restart">↺ はじめから</button><button class="primary" id="play">▶ 見る</button><button id="prev">◀ 前の動き</button><button id="next">次の動き ▶</button></div>
+<div class="range"><label for="progress">見る 場所</label><input id="progress" type="range" min="0" max="1000" value="0" step="1"><label for="speed">速さ</label><select id="speed"><option value=".65">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.5">速い</option><option value="2">2倍</option></select></div>
+<label class="check"><input type="checkbox" id="auto" checked>問題で 止まる</label>
+</div></div><div class="detail-area" id="details" tabindex="0" aria-label="問題と解説"><h2 id="title" tabindex="-1"></h2>
+<div class="stage" id="stage" aria-live="polite"></div>
+<nav id="continuation" aria-label="この後の 問題" hidden><h3>この後の 問題</h3><ul id="continuationLinks"></ul></nav>
+<div id="quiz" class="quiz" hidden>
+<h3 id="question"></h3>
+<div class="answers" id="answers"></div>
+<p class="feedback" id="feedback" aria-live="polite"></p>
+<div id="positionQuiz" hidden style="margin:10px 0"><strong>A・B・Cの どこに 立つ？</strong><p class="intro">黄色の 点線を 見てね。</p><div class="answers" id="positionAnswers"></div><p id="positionFeedback" class="feedback" aria-live="polite"></p></div><div class="target" id="targetText" hidden></div>
+<button type="button" id="reveal">答えを 見る</button>
+</div>
+<section class="step-picker" aria-labelledby="stepHeading">
+<h3 id="stepHeading">動きを 見る</h3><ol id="stepList"></ol>
+</section>
+<details id="coach" class="coach-notes"><summary>コーチ向け</summary>
+<p id="coachIntro" class="intro"></p><p id="coachFrame"></p><p id="coachDecision"></p>
+<div class="legend row" id="coachLegend"><span><i class="dot" style="background:var(--blue)"></i>自分たち（青）</span><span><i class="dot" style="background:var(--red)"></i>相手（赤）</span><span>水色線：後ろを守るDF</span><span>黄色点線：目指す位置</span><span>黄矢印：パス・持ち出し（破線は浮き球）</span></div>
+<div class="lesson-note" id="teamLesson"><p>自分たちは青。上へ攻撃し、下のゴールを守る。この教材の方針：前で奪う・すぐ寄せる・仲間がカバーする。守備ではコンパクトに、奪った瞬間はすぐ広がり、パスを受けに動こう。長いキックの前からDFを押し上げ、落下地点とセカンドボールを準備。</p></div><section class="principles" id="teamPrinciples"><strong>基本の約束：</strong>CBが「上がろう！」「待とう！」「下がろう！」と声を出す。この教材での守備の例：近い選手がまず奪いに行く。かわされても次の選手が詰め、残りは斜め後ろ・中央をカバー。前の選手が寄せたらDFも上がり、横も縦もコンパクトに。ボールを前へ運んだら一緒に前進し、残った相手FWに引っ張られない。 押し上げた後は、原則としてボール側のSBが前に出て、CBと逆側のSBが後ろを2人で守る。逆へ展開したら、上がっていたSBが戻ってから入れ替わる。横からのリスタートは、近い選手からボール側へ寄る。スローインは原則SBが投げる。WGとFWは投球地点より前へ。斜め後ろで受けるのはCB一人で、逆側のSBは投球地点と同じ高さ付近で中央を埋める。相手のスローインでは、受け手のゴール側を先に取る。GKもラインに合わせてサポート。DFは上がる前・途中・上がった後に首を振って、ボールと相手FWを交互に確認。オフサイド位置でも裏抜けを忘れない。<br><strong>奪った瞬間：</strong>近い味方は斜めに受けに動く。遠い味方は幅を取る。FWは空いた前のスペースか、受けられる位置へ落ちる。全員でボールに集まらず、パスを待たない。<br><strong>サイドで詰まったら：</strong>先にパスを探す。フリーの味方や走る先に届くなら、早く出す。縦が空けばWGへ。閉じたらCBへ戻し、逆WGを先に見る。届く距離なら直接、遠ければ逆SBを使う。CMFは動き直して、次に受ける角度を作る。図ではWGをLM／RM、CMFをCMと表示。</section>
+<footer id="teamFooter">※青はGK＋3DF＋3MF＋1FWの例。青の線は後ろを守るDFの目安です。SBが上がるとCBと残るSBの2人を結びます。ボールの破線矢印は浮き球です。描いた位置はチームの方針・相手・ピッチの大きさで調整します。ゴールキック・スローイン・コーナーキックを直接受ける場合はオフサイドの反則になりません。オフサイド位置にいるだけでは反則ではなく、味方のパスの瞬間の位置とプレーへの関与で判定します。相手が自分の陣地にいる場合はオフサイドになりません。ゴールキックは自陣中盤、パントのノーバウンドの到達点は自陣中盤〜ハーフライン付近を想定。バウンドして裏へ届く例も示しています（実際の飛距離で調整）。パントはゴールキックと違い通常のオフサイド判定が適用されます。CB・SBのペアでは、最初に浮かせたキックでボールが明らかに動けばインプレーになります。2人目のロングキックには通常のオフサイド判定が適用されます。大会独自の規則は確認してください。参考：<a href="https://www.jfa.jp/rule/" target="_blank" rel="noopener">JFA ルールを知ろう</a> ／ <a href="https://www.theifab.com/laws/latest/offside/" target="_blank" rel="noopener">IFAB 第11条</a></footer></details></div></section>
+</div>
+
+</main>
+<script>
+/* coordinates: x 0..100, y 0..100, blue attacks toward y=0
+   player order each side: GK, left DF, CB, right DF, LM, CM, RM, FW. */
+const F=(text,b,r,ball,kind='hold')=>({text,b,r,ball,kind});
+const smallSide=true;
+const cases=[{"title":"外から受けに来る","sub":"左の選手が一度外へ離れてから、足元のパスを受けに下りる。","q":"左の味方が 下りてきた。どこへ 出す？","why":"相手が CBに来た間に、左の足元へ。","optionLabels":["左の足元へ","右へ急いで出す","正面へ運ぶ"],"advice":["","右への線には赤3番がいる。右が空いていれば使える。","赤1番の正面はせまい。"],"spots":[[13,66],[87,48],[51,59]],"correct":0,"player":0,"transition":true,"passChoice":true,"pause":2,"frames":[{"text":"CBが持つ","b":[[50,82],[13,48],[87,48]],"r":[[50,56],[26,37],[70,51]],"ball":[50,82],"kind":"hold"},{"text":"CBがボールを一歩動かすと赤1番が寄る。左は大きく幅を取ってから下りる。","b":[[49,80],[9,44],[87,45]],"r":[[50,62],[26,41],[70,55]],"ball":[49,80],"kind":"carry"},{"text":"左が受けに来る","b":[[49,80],[13,66],[87,43]],"r":[[50,68],[23,43],[70,58]],"ball":[49,80],"kind":"hold"},{"text":"左の足元へ","b":[[42,72],[13,66],[86,41]],"r":[[45,66],[24,48],[69,57]],"ball":[13,66],"kind":"pass"},{"text":"外から前を向く","b":[[37,61],[12,45],[86,29]],"r":[[36,61],[24,44],[66,48]],"ball":[12,45],"kind":"carry"},{"text":"中へ入り直す","b":[[39,51],[41,20],[86,22]],"r":[[39,53],[30,36],[70,36]],"ball":[41,20],"kind":"carry"},{"text":"シュート","b":[[39,50],[42,19],[86,22]],"r":[[40,50],[32,33],[70,34]],"ball":[48,-1],"kind":"shot"}],"child":{"title":"外から受けに来る","q":"左の味方が 下りてきた。どこへ 出す？","why":"相手が CBに来た間に、左の足元へ。","options":["左の足元へ","右へ急いで出す","正面へ運ぶ"],"steps":["CBが持つ","左が外へ広がる","左が受けに来る","左の足元へ","外から前を向く","中へ入り直す","シュート"]}},{"title":"一度下りて 外を走る","sub":"足元に下りてから、赤がCBのボールへ寄ったら外へ走り直す。","q":"左の味方が 外へ走る。どこへ 出す？","why":"足元がせまくなったら、空いた外の前へ。","optionLabels":["外を走る左へ","下りた場所へ出す","そのまま正面へ"],"advice":["","足元の場所は赤がカバーしている。","赤1番に近づく。外の道を先に見る。"],"spots":[[10,45],[32,66],[48,61]],"correct":0,"player":0,"transition":true,"passChoice":true,"pause":2,"frames":[{"text":"CBが持つ","b":[[47,84],[13,48],[87,48]],"r":[[51,56],[31,40],[70,42]],"ball":[47,84],"kind":"hold"},{"text":"左がななめに下りる","b":[[44,84],[29,67],[87,45]],"r":[[49,64],[37,52],[70,45]],"ball":[44,84],"kind":"carry"},{"text":"赤2番が左に持ち出したCBへ絞る。左は空いた外へ走り直す。","b":[[29,82],[21,60],[87,42]],"r":[[40,68],[36,59],[68,49]],"ball":[29,82],"kind":"carry"},{"text":"走る先へ出す","b":[[32,74],[10,43],[86,39]],"r":[[37,68],[34,60],[67,48]],"ball":[10,43],"kind":"pass"},{"text":"外から中へ運ぶ","b":[[36,59],[35,23],[85,26]],"r":[[37,60],[27,47],[67,38]],"ball":[35,23],"kind":"carry"},{"text":"シュート","b":[[37,57],[36,22],[84,25]],"r":[[37,57],[29,42],[66,35]],"ball":[48,-1],"kind":"shot"}],"child":{"title":"一度下りて 外を走る","q":"左の味方が 外へ走る。どこへ 出す？","why":"足元がせまくなったら、空いた外の前へ。","options":["外を走る左へ","下りた場所へ出す","そのまま正面へ"],"steps":["CBが持つ","左がななめに下りる","左が外へ走り直す","走る先へ出す","外から中へ運ぶ","シュート"]}},{"title":"左がしまったら 右へ","sub":"左が受けに来ても、赤が左の線をカバーしていれば反対側。","q":"左への道に赤がいる。どこへ パス？","why":"左がせまい時は、広い右へ早く出す。","optionLabels":["空いた右へ","左の足元へ","真ん中へ運ぶ"],"advice":["","左への線は赤2番がカバー。外れたら左も使える。","赤1番の正面で先にボールを失いやすい。"],"spots":[[85,56],[15,65],[50,66]],"correct":0,"player":0,"transition":true,"passChoice":true,"pause":1,"frames":[{"text":"CBが持つ","b":[[50,83],[15,53],[86,49]],"r":[[50,59],[29,50],[73,39]],"ball":[50,83],"kind":"hold"},{"text":"赤1番はボールへ。赤2番は左へ下りる味方とボールの間のコースをカバーする。","b":[[50,83],[15,65],[85,56]],"r":[[47,67],[30,73],[72,40]],"ball":[50,83],"kind":"hold"},{"text":"空いた右へ出す","b":[[52,77],[15,62],[85,56]],"r":[[52,69],[34,70],[72,43]],"ball":[85,56],"kind":"pass"},{"text":"右から前へ運ぶ","b":[[57,65],[18,39],[90,28]],"r":[[61,60],[40,56],[76,38]],"ball":[90,28],"kind":"carry"},{"text":"ゴールを向く","b":[[59,53],[21,31],[75,17]],"r":[[65,52],[48,44],[79,31]],"ball":[75,17],"kind":"carry"},{"text":"シュート","b":[[59,51],[22,30],[74,16]],"r":[[67,50],[49,42],[78,29]],"ball":[54,-1],"kind":"shot"}],"child":{"title":"左がしまったら 右へ","q":"左への道に赤がいる。どこへ パス？","why":"左がせまい時は、広い右へ早く出す。","options":["空いた右へ","左の足元へ","真ん中へ運ぶ"],"steps":["CBが持つ","赤が左の道へ来る","空いた右へ出す","右から前へ運ぶ","ゴールを向く","シュート"]}},{"title":"相手が来なければ 運ぶ","sub":"左右をカバーされたまま前だけ空いているとき、CB自身が前進する。","q":"右も左も 赤が見ている。前が空いたら？","why":"前に道があれば 運ぶ。相手が来たら パス。","optionLabels":["空いた前へ運ぶ","すぐ左へ出す","すぐ右へ出す"],"advice":["","左の道に赤2番。もっと外へ開いたら使える。","右の道に赤3番。寄せて線が空けば出せる。"],"spots":[[50,61],[16,46],[86,46]],"correct":0,"player":0,"transition":true,"passChoice":true,"pause":0,"frames":[{"text":"前は広い","b":[[50,83],[16,45],[86,45]],"r":[[50,43],[30,60],[71,61]],"ball":[50,83],"kind":"hold"},{"text":"空いた前へ運ぶ","b":[[50,72],[14,43],[86,45]],"r":[[50,44],[31,55],[71,56]],"ball":[50,72],"kind":"carry"},{"text":"赤1番が よせに来る","b":[[51,61],[13,41],[89,45]],"r":[[50,49],[35,53],[69,61]],"ball":[51,61],"kind":"carry"},{"text":"近づかれる前に 右へ","b":[[55,57],[13,37],[89,45]],"r":[[52,52],[37,53],[71,57]],"ball":[89,45],"kind":"pass"},{"text":"右から ゴールへ","b":[[58,48],[17,27],[75,16]],"r":[[62,47],[40,46],[79,41]],"ball":[75,16],"kind":"carry"},{"text":"シュート","b":[[59,46],[19,27],[74,15]],"r":[[63,45],[43,44],[78,39]],"ball":[54,-1],"kind":"shot"}],"child":{"title":"相手が来なければ 運ぶ","q":"右も左も 赤が見ている。前が空いたら？","why":"前に道があれば 運ぶ。相手が来たら パス。","options":["空いた前へ運ぶ","すぐ左へ出す","すぐ右へ出す"],"steps":["前は広い","空いた前へ運ぶ","赤1番が よせに来る","近づかれる前に 右へ","右から ゴールへ","シュート"]}},{"title":"二人 来たら 早く出す","sub":"赤1番と3番がボールへ寄る間に、右の選手を使う。","q":"二人が CBに来た。どうする？","why":"かこまれる前に、赤が空けた右へ。","optionLabels":["空いた右へ","二人の間を運ぶ","ボールを持って待つ"],"advice":["","二人が近づく方向はせまい。","右が空いている間に離す。"],"spots":[[88,57],[52,68],[50,80]],"correct":0,"player":0,"transition":true,"passChoice":true,"pause":1,"frames":[{"text":"CBが持つ","b":[[50,82],[16,49],[85,50]],"r":[[48,57],[29,34],[74,48]],"ball":[50,82],"kind":"hold"},{"text":"赤が二人 よせる","b":[[50,80],[15,46],[88,57]],"r":[[47,69],[29,35],[58,82]],"ball":[50,80],"kind":"carry"},{"text":"早く右へ出す","b":[[53,75],[15,42],[88,57]],"r":[[49,73],[31,37],[55,83]],"ball":[88,57],"kind":"pass"},{"text":"右から前へ運ぶ","b":[[58,63],[17,32],[87,33]],"r":[[58,67],[38,46],[69,62]],"ball":[87,33],"kind":"carry"},{"text":"ゴールを向く","b":[[58,53],[22,25],[74,17]],"r":[[65,58],[41,43],[76,47]],"ball":[74,17],"kind":"carry"},{"text":"シュート","b":[[58,52],[23,24],[73,16]],"r":[[65,56],[42,42],[76,45]],"ball":[53,-1],"kind":"shot"}],"child":{"title":"二人 来たら 早く出す","q":"二人が CBに来た。どうする？","why":"かこまれる前に、赤が空けた右へ。","options":["空いた右へ","二人の間を運ぶ","ボールを持って待つ"],"steps":["CBが持つ","赤が二人 よせる","早く右へ出す","右から前へ運ぶ","ゴールを向く","シュート"]}},{"title":"左がせまい時は 右へ","sub":"左で赤が集まったら、深く離れたCB経由で反対へ。","q":"左の前も 中も せまい。どうする？","why":"空いた後ろのCBを使うと、右が見える。","optionLabels":["後ろのCBへ","外をそのまま運ぶ","中へ急いで出す"],"advice":["","外の前は赤2番が止めに来る。","赤1番が内側をカバーしている。"],"spots":[[43,86],[10,41],[45,47]],"correct":0,"player":1,"transition":true,"passChoice":true,"pause":2,"frames":[{"text":"CBが持つ","b":[[45,83],[13,65],[87,48]],"r":[[48,59],[29,46],[66,40]],"ball":[45,83],"kind":"hold"},{"text":"左の足元へ","b":[[43,85],[13,65],[88,46]],"r":[[35,62],[22,50],[62,43]],"ball":[13,65],"kind":"pass"},{"text":"赤が左に集まる","b":[[43,86],[12,66],[88,46]],"r":[[27,61],[15,52],[51,48]],"ball":[12,66],"kind":"carry"},{"text":"CBへもどす","b":[[43,86],[13,65],[88,47]],"r":[[24,65],[15,53],[51,49]],"ball":[43,86],"kind":"pass"},{"text":"右へ早く出す","b":[[48,76],[16,60],[88,48]],"r":[[29,68],[19,57],[58,47]],"ball":[88,48],"kind":"pass"},{"text":"右から前へ運ぶ","b":[[55,62],[18,43],[87,25]],"r":[[41,63],[26,52],[66,44]],"ball":[87,25],"kind":"carry"},{"text":"中へ入り直す","b":[[55,51],[22,32],[74,17]],"r":[[48,58],[35,47],[69,37]],"ball":[74,17],"kind":"carry"},{"text":"シュート","b":[[55,50],[22,31],[73,16]],"r":[[49,56],[36,45],[69,35]],"ball":[54,-1],"kind":"shot"}],"child":{"title":"左がせまい時は 右へ","q":"左の前も 中も せまい。どうする？","why":"空いた後ろのCBを使うと、右が見える。","options":["後ろのCBへ","外をそのまま運ぶ","中へ急いで出す"],"steps":["CBが持つ","左の足元へ","赤が左に集まる","CBへもどす","右へ早く出す","右から前へ運ぶ","中へ入り直す","シュート"],"rush":["せまい外に 入る","赤に取られる"]},"rush":{"fromFrame":2,"frames":[{"text":"せまい外に 入る","b":[[44,83],[11,56],[88,45]],"r":[[22,61],[14,53],[51,49]],"ball":[11,56],"kind":"carry"},{"text":"赤に取られる","b":[[45,82],[11,55],[88,45]],"r":[[19,60],[11,55],[51,50]],"ball":[11,55],"kind":"hold"}]}},{"title":"両方しまったら 作り直す","sub":"左右の道が閉じたら一度ボールを引き、赤が寄せる側の反対へ。","q":"前も よこも 赤がいる。まず どうする？","why":"後ろへ引いて、味方と パスの道を作る。","optionLabels":["後ろへ引く","正面へ進む","そのまま左へ出す"],"advice":["","三人の近くに入ると前も横も狭くなる。","赤2番が左の線を切っている。動いてから見直す。"],"spots":[[50,92],[50,57],[13,58]],"correct":0,"player":0,"transition":true,"passChoice":true,"pause":0,"frames":[{"text":"前と左右に 赤","b":[[50,80],[13,58],[87,58]],"r":[[50,67],[30,68],[69,68]],"ball":[50,80],"kind":"hold"},{"text":"後ろへ引く","b":[[50,92],[12,62],[88,66]],"r":[[50,75],[29,72],[60,75]],"ball":[50,92],"kind":"carry"},{"text":"赤が CBへ来る","b":[[50,92],[12,62],[90,64]],"r":[[49,79],[28,71],[57,78]],"ball":[50,92],"kind":"hold"},{"text":"広い右へ出す","b":[[53,86],[14,59],[90,64]],"r":[[50,82],[33,73],[60,77]],"ball":[90,64],"kind":"pass"},{"text":"右の外を運ぶ","b":[[59,73],[16,42],[88,35]],"r":[[58,72],[39,66],[67,67]],"ball":[88,35],"kind":"carry"},{"text":"打てる場所へ","b":[[59,62],[19,32],[75,19]],"r":[[64,61],[43,57],[74,50]],"ball":[75,19],"kind":"carry"},{"text":"シュート","b":[[60,60],[19,31],[74,18]],"r":[[64,59],[44,54],[74,48]],"ball":[55,-1],"kind":"shot"}],"child":{"title":"両方しまったら 作り直す","q":"前も よこも 赤がいる。まず どうする？","why":"後ろへ引いて、味方と パスの道を作る。","options":["後ろへ引く","正面へ進む","そのまま左へ出す"],"steps":["前と左右に 赤","後ろへ引く","赤が CBへ来る","広い右へ出す","右の外を運ぶ","打てる場所へ","シュート"],"rush":["真ん中へ 進む","赤に取られる"]},"rush":{"fromFrame":0,"frames":[{"text":"真ん中へ 進む","b":[[50,69],[13,58],[87,58]],"r":[[50,68],[38,65],[62,65]],"ball":[50,69],"kind":"carry"},{"text":"赤に取られる","b":[[50,71],[13,57],[87,57]],"r":[[50,69],[42,66],[58,66]],"ball":[50,69],"kind":"hold"}]}}];
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const svg=(tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
+const pos=p=>[25+3.4*p[0],25+4.62*p[1]];
+const mix=(a,b,f)=>a.map((x,i)=>x+(b[i]-x)*f);
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const physical=(a,b)=>Math.hypot((a[0]-b[0])*(smallSide ? .3 : .5),(a[1]-b[1])*(smallSide ? .4 : .68));
+const labels=smallSide?['CB','L','R']:['GK','LB','CB','RB','LM','CM','RM','FW'];
+if(smallSide){
+ document.title='3対3サッカー｜CBからシュートまで';
+ $('formatTitle').textContent=document.title;
+ $('formatLink').href='../';
+ $('formatLink').textContent='8人コートへ';
+ $('pitch').setAttribute('aria-label','青3人と赤3人。上のゴールを目指す。');
+ $('jumpLinks').hidden=true;
+ $('coachLegend').textContent='青 CB・L（左）・R（右）。赤1〜3が守備。黄色の矢印はボールの動き。';
+ $('teamLesson').textContent='中央のCBがボールを持ったところから、相手の寄せと味方の動きを見て次を選ぶ。';
+ $('teamPrinciples').textContent='相手が寄せた側を見て、空いた味方へ。道が閉じたら無理に出さず、味方と角度を作り直す。';
+ $('teamFooter').hidden=true
+}
+const blue=[],red=[],buttons=[],answerButtons=[];
+for(let side=0;side<2;side++){
+ for(let i=0;i<labels.length;i++){
+  const g=svg('g'),c=svg('circle',{r:side===0?11.5:10.5,fill:side===0?(i===0?'#144798':'#1c65d7'):(i===0?'#a92532':'#d83c49'),stroke:'#fff','stroke-width':i>=1&&i<=3&&side===0?2.4:1.2}),l=svg('text',{class:'label'+(side===1?' redlabel':'')});
+  l.textContent=side===0?labels[i]:smallSide?String(i+1):i===0?'GK':String(i);
+  g.append(c,l);$('players').append(g);(side===0?blue:red).push(g)
+ }
+}
+let caseIndex=0,t=0,playing=false,last=null,raf=0,question=false,revealed=false,positionMode=false,pausedThisRun=false,shown='',comparison=null;
+const rushExamples=cases.map(lesson=>lesson.rush?[...lesson.frames.slice(0,lesson.rush.fromFrame+1),...lesson.rush.frames]:null);
+const P=()=>cases[caseIndex],frames=()=>comparison==='rush'?rushExamples[caseIndex]:comparison==='lowLine'?P().failure:P().frames,total=()=>frames().length-1,pauseAt=()=>P().pause;
+const isTransition=()=>!!P().transition;
+const options=[['up','↑ 上がる'],['hold','— そのまま'],['down','↓ 下がる']];
+const letters=['A','B','C'];
+const throwInCases=[6,26,27,7];
+const sideAttackCases=[20,21,28,22,29,30,23,24,25];
+const runBehindCases=[31,32,33];
+const buildupCases=[34,35,36,37,38,39,40];
+const continuationPaths={};
+const finishingCases=Object.values(continuationPaths).flat().map(number=>number-1);
+$('lessonCount').textContent=' · 全'+cases.length+'問';
+const patternGroups=smallSide?[['CBから シュートまで',cases.map((_,i)=>i)]]:[['スローイン',throwInCases],['外を 使う',sideAttackCases],['相手の 後ろへ',runBehindCases],['CBから パス',buildupCases],['中盤からシュート',finishingCases]];
+function addPattern(index,optionList,buttonList){
+ const lesson=cases[index], title=(index+1)+'. '+lesson.child.title;
+ const opt=document.createElement('option');opt.value=index;opt.textContent=title;optionList.append(opt);
+ const button=document.createElement('button');
+ button.textContent=title;
+ button.onclick=()=>load(index);buttonList.append(button);buttons[index]=button;
+}
+for(let i=0;i<cases.length;i++){
+ const entry=patternGroups.find(([,indices])=>indices.includes(i));
+ if(!entry){
+  addPattern(i,$('pattern'),$('patterns'));
+  continue;
+ }
+ const [label,indices]=entry;
+ if(i!==indices[0])continue;
+ const group=document.createElement('optgroup');group.label=label;$('pattern').append(group);
+ const section=document.createElement('div'),heading=document.createElement('h3');
+ section.className='pattern-group';heading.textContent=label;section.append(heading);$('patterns').append(section);
+ indices.forEach(index=>addPattern(index,group,section));
+}
+for(const [v,label] of options){const b=document.createElement('button');b.textContent=label;b.onclick=()=>choose(v);$('answers').append(b);answerButtons.push(b)}
+const posButtons=[];for(let i=0;i<3;i++){const b=document.createElement("button");b.textContent=["A","B","C"][i];b.onclick=()=>choosePosition(i);$("positionAnswers").append(b);posButtons.push(b)}
+function duration(a,b){
+ if(b.ms)return b.ms;
+ const m=Math.max(...a.b.map((p,i)=>physical(p,b.b[i])),...a.r.map((p,i)=>physical(p,b.r[i])));
+ if(b.kind==='lift')return 1100;
+ if(b.kind==='long')return Math.max(1800,physical(a.ball,b.ball)/16*1000,m/5.5*1000);
+ if(b.kind==='pass'||b.kind==='shot')return Math.max(1000,physical(a.ball,b.ball)/13*1000,m/4.4*1000);
+ return Math.max(1400,m/3.7*1000)
+}
+function arrow(a,b,cls,marker,start=11,end=9){
+ const A=pos(a),B=pos(b),d=dist(A,B);if(d<24)return;const dx=(B[0]-A[0])/d,dy=(B[1]-A[1])/d;
+ $('arrows').append(svg('line',{x1:A[0]+dx*start,y1:A[1]+dy*start,x2:B[0]-dx*end,y2:B[1]-dy*end,class:cls,'marker-end':'url(#'+marker+')'}))
+}
+function drawDFLine(b){
+ const lb=b[1],cb=b[2],rb=b[3];
+ const lead=7;
+ const leftLeavesLine=lb[0]<0||lb[1]+lead<=Math.min(cb[1],rb[1]);
+ const rightLeavesLine=rb[0]>100||rb[1]+lead<=Math.min(lb[1],cb[1]);
+ const backs=leftLeavesLine?[cb,rb]:rightLeavesLine?[lb,cb]:[lb,cb,rb];
+ const p=backs.map(pos);$('line').append(svg('polyline',{points:p.map(a=>a.join(',')).join(' '),class:'dfline'}));
+ // Line across the field at the deepest DF; not an offside line.
+ const y=Math.max(...p.map(a=>a[1]));$('line').append(svg('line',{x1:25,y1:y,x2:365,y2:y,stroke:'#a9d9ff','stroke-opacity':'.48','stroke-width':1.2,'stroke-dasharray':'3 5'}))
+}
+function targetPosition(){
+ const decision=frames()[pauseAt()];
+ const dest=P().pick==='hold'?decision.b:frames()[Math.min(P().targetAt??pauseAt()+2,total())].b;
+ return Math.max(...dest.slice(1,4).map(a=>a[1]));
+}
+function candidateLines(){
+ if(P().choices)return P().choices.map((y,i)=>({y,label:['A','B','C'][i]}));
+ const target=targetPosition(),correct=[0,1,1,1,1,0,1,2,1,1,1,1,0][caseIndex];
+ const candidates=correct===0?[target,Math.min(94,target+14),Math.min(98,target+28)]:correct===2?[Math.max(22,target-28),Math.max(28,target-14),target]:[Math.max(22,target-17),target,Math.min(97,target+17)];
+ return candidates.map((y,i)=>({y,label:['A','B','C'][i]}));
+}
+function drawSpots(){
+ const p=P(),base=frames()[pauseAt()].b[p.player], xy=pos(base);
+ $('target').append(svg('circle',{cx:xy[0],cy:xy[1],r:17,stroke:'#ffdc62','stroke-width':2.5,fill:'none'}));
+ for(let j=0;j<p.spots.length;j++){
+  if(revealed&&j!==p.correct)continue;
+  const [x,y]=pos(p.spots[j]);
+  $('target').append(svg('circle',{cx:x,cy:y,r:13,fill:'#fff3ac',stroke:'#234832','stroke-width':1.5,'fill-opacity':.95}));
+  const lx=p.passChoice?x+(x>320?-18:18):x,ly=p.passChoice?y-14:y+1;
+  if(p.passChoice){$('target').append(svg('circle',{cx:lx,cy:ly,r:9,fill:'#fff3ac',stroke:'#244832','stroke-width':1}));}
+  const lab=svg('text',{x:lx,y:ly,'text-anchor':'middle','dominant-baseline':'central',fill:'#244832','font-size':p.passChoice?11:13,'font-weight':800});lab.textContent=['A','B','C'][j];$('target').append(lab);
+  if(revealed)arrow(base,p.spots[j],p.passChoice?'moveBall':'moveBlue',p.passChoice?'ballArrow':'bArrow',p.passChoice?5:11,p.passChoice?6:9);
+ }
+}
+function drawCandidates(){
+ for(const c of candidateLines()){
+  const y=pos([0,c.y])[1];
+  $('target').append(svg('line',{x1:26,y1:y,x2:364,y2:y,stroke:'#fff3ac','stroke-width':1.8,'stroke-dasharray':'4 5','stroke-opacity':.95}));
+  $('target').append(svg('rect',{x:26,y:y-10,width:19,height:18,rx:4,fill:'#fff3ac'}));
+  const label=svg('text',{x:35.5,y:y-1,fill:'#244832','font-size':11,'font-weight':750,'text-anchor':'middle','dominant-baseline':'central'});label.textContent=c.label;$('target').append(label)
+ }
+}
+function drawTarget(){
+ const decision=frames()[pauseAt()],targetY=targetPosition(),y=pos([0,targetY])[1];
+ const fromY=pos([0,Math.max(...decision.b.slice(1,4).map(a=>a[1]))])[1];
+ if(Math.abs(y-fromY)>1)$('target').append(svg('rect',{x:25,y:Math.min(y,fromY),width:340,height:Math.abs(y-fromY),fill:'#ffe36e','fill-opacity':'.10'}));
+ $('target').append(svg('line',{x1:25,y1:y,x2:365,y2:y,class:'targetline'}));
+ const label=svg('text',{x:358,y:Math.max(36,Math.min(480,y-7)),'text-anchor':'end',fill:'#ffe36e','font-size':11,'font-weight':750,stroke:'#205f36','stroke-width':2,'paint-order':'stroke'});label.textContent=P().pick==='hold'?'ここを保つ':'目安の位置';$('target').append(label)
+}
+function stepLabels(){
+ const child=P().child;
+ if(comparison==='lowLine')return child.low;
+ if(comparison==='rush')return [...child.steps.slice(0,P().rush.fromFrame+1),...child.rush];
+ return child.steps
+}
+function makeStepList(){
+ const items=stepLabels().map((label,i)=>{
+  const li=document.createElement('li'),button=document.createElement('button'),number=document.createElement('span');
+  button.type='button';number.textContent=i+1;button.append(number,label);
+  button.onclick=()=>{
+   pause();t=i;question=false;revealed=false;positionMode=false;shown='';
+   if(!comparison&&$('auto').checked&&i===pauseAt()){openQuestion();return}
+   pausedThisRun=i>pauseAt();render()
+  };
+  li.append(button);return li
+ });
+ $('stepList').replaceChildren(...items)
+}
+function render(){
+ const n=total(),end=t>=n,i=Math.min(Math.floor(t),n-1),f=end?1:t-i,a=frames()[i],b=frames()[i+1];
+ const bp=a.b.map((p,j)=>mix(p,b.b[j],f)),rp=a.r.map((p,j)=>mix(p,b.r[j],f));
+ $('arrows').replaceChildren();$('line').replaceChildren();$('target').replaceChildren();
+ if(P().landing){
+  const [lx,ly]=pos(P().landing);
+  $('target').append(svg('circle',{cx:lx,cy:ly,r:30,fill:'#ffe36e','fill-opacity':'.13',stroke:'#ffe36e','stroke-width':1.6,'stroke-dasharray':'5 4'}));
+  const label=svg('text',{x:lx,y:ly-35,fill:'#fff3ac','font-size':10,'font-weight':700,'text-anchor':'middle',stroke:'#205f36','stroke-width':2,'paint-order':'stroke'});label.textContent='落下地点の目安';$('target').append(label);
+  const mfY=Math.max(...bp.slice(4,7).map(p=>p[1])),dfY=Math.min(...bp.slice(1,4).map(p=>p[1]));
+  if(dfY-mfY>13){const ya=pos([0,mfY])[1],yb=pos([0,dfY])[1];
+   $('target').append(svg('rect',{x:25,y:ya,width:340,height:yb-ya,fill:'#ff7c65','fill-opacity':'.18',stroke:'#ffc1a8','stroke-width':1,'stroke-dasharray':'4 4'}));
+   const gap=svg('text',{x:359,y:(ya+yb)/2,'text-anchor':'end',fill:'#fff2cf','font-size':11,'font-weight':800,stroke:'#205f36','stroke-width':2,'paint-order':'stroke'});gap.textContent='中盤とDFの空いたスペース';$('target').append(gap);
+  }
+ }
+ $('compareBar').hidden=!P().failure&&!P().rush;
+ $('compareBad').hidden=!P().failure;$('compareRush').hidden=!P().rush;
+ for(const [id,mode] of [['compareGood',null],['compareBad','lowLine'],['compareRush','rush']]){
+  $(id).classList.toggle('primary',comparison===mode);
+  $(id).setAttribute('aria-pressed',comparison===mode);
+ }
+ if(question){
+  const k=pauseAt();if(k>0){const x=frames()[k-1],y=frames()[k];for(let j=smallSide?0:1;j<labels.length;j++)if(dist(x.r[j],y.r[j])>4)arrow(x.r[j],y.r[j],'moveRed','rArrow')}
+  if(isTransition()) drawSpots();else if(positionMode&&!revealed)drawCandidates();else if(revealed)drawTarget()
+ }else if(!end){
+  for(let j=0;j<labels.length;j++){if(dist(a.b[j],b.b[j])>4)arrow(a.b[j],b.b[j],'moveBlue','bArrow');if(dist(a.r[j],b.r[j])>4)arrow(a.r[j],b.r[j],'moveRed','rArrow')}
+  if(dist(a.ball,b.ball)>4&&['pass','shot','long','lift','carry','tackle','bounce'].includes(b.kind)){
+   const ballPath=(b.kind==='carry'||b.kind==='tackle')?'moveBall carryBall':(b.kind==='pass'||b.kind==='shot')?'moveBall':'moveBall airBall';
+   arrow(a.ball,b.ball,ballPath,'ballArrow',5,6)
+  }
+ }
+ if(!smallSide)drawDFLine(bp);
+ const ballNow=mix(a.ball,b.ball,f), secondLast=bp.map(p=>p[1]).sort((x,y)=>y-x)[1], fwY=rp[7]?.[1];
+ const offside=!smallSide&&fwY>50&&fwY>Math.max(secondLast,ballNow[1])+1;
+ if(offside&&!question){
+  const [x,y]=pos(rp[7]);$('target').append(svg('circle',{cx:x,cy:y,r:15,stroke:'#ffdc62','stroke-width':1.8,'stroke-dasharray':'3 3',fill:'none'}));
+  for(const d of bp.slice(1,4)){const [dx,dy]=pos(d);$('target').append(svg('path',{d:'M'+(dx-12)+' '+(dy-9)+' Q'+dx+' '+(dy-23)+' '+(dx+12)+' '+(dy-9),fill:'none',stroke:'#ffdc62','stroke-width':1.8,'stroke-linecap':'round'}))}
+ }
+
+ $('offsideHint').textContent=offside?'赤7番が 後ろ！ ボールも 見よう。':'';
+
+ blue.forEach((g,j)=>g.setAttribute('transform','translate('+pos(bp[j]).join(' ')+')'));
+ red.forEach((g,j)=>g.setAttribute('transform','translate('+pos(rp[j]).join(' ')+')'));
+ const ballPoint=mix(a.ball,b.ball,f),ballXY=pos(ballPoint);const near=[...bp,...rp].some(p=>dist(pos(p),ballXY)<7);if(near){ballXY[0]+=12;ballXY[1]-=3}$('ball').setAttribute('transform','translate('+ballXY.join(' ')+')'); $('ballAir').setAttribute('visibility',!question&&!end&&f>0&&f<1&&['lift','long','bounce'].includes(b.kind)?'visible':'hidden');
+ const step=question?pauseAt():Math.ceil(t);
+ const key=String(step);
+ if(key!==shown){
+  const prefix=comparison==='rush'?'前へ 急いだら　':comparison==='lowLine'?'後ろが 遠いと　':'';
+  $('stage').textContent=prefix+stepLabels()[step];
+  $('coachFrame').textContent=frames()[step].text;
+  [...$('stepList').children].forEach((item,j)=>{
+   if(j===step)item.firstChild.setAttribute('aria-current','step');else item.firstChild.removeAttribute('aria-current')
+  });
+  shown=key
+ }
+ $('continuation').hidden=!end||comparison!==null||!continuationPaths[caseIndex+1];
+ $('quiz').hidden=!question;$('positionQuiz').hidden=!question||!positionMode;$('progress').value=Math.round(t/n*1000);
+ $('play').textContent=playing?'⏸ 止める':question?'▶ 動きを 見る':'▶ 見る';
+ $('prev').disabled=t<=0;$('next').disabled=end
+}
+function pause(){playing=false;last=null;cancelAnimationFrame(raf)}
+function openQuestion(){
+ pause();t=pauseAt();question=true;revealed=false;positionMode=false;pausedThisRun=true;shown='';
+ $('question').textContent=P().child.q;$('coachDecision').textContent=P().q;$('feedback').textContent='';$('positionFeedback').textContent='';$('targetText').hidden=true;posButtons.forEach(b=>b.classList.remove('selected','good','caution'));
+ answerButtons.forEach(b=>b.classList.remove('selected','good','caution'));render();
+ const detail=$('details'),quiz=$('quiz');if(quiz.offsetTop+Math.min(quiz.offsetHeight,125)>detail.scrollTop+detail.clientHeight)detail.scrollTop=quiz.offsetTop;
+}
+function directionFeedback(v){
+ const p=P(),ok=v===p.pick;
+ $('feedback').textContent=(ok?'いいね！ ':'この場面は '+options.find(([value])=>value===p.pick)[1]+'。 ')+p.child.why;
+ $('coachDecision').textContent=(v&&!ok?p.bad[v]+' ':'')+p.why;
+ answerButtons.forEach((b,i)=>{b.classList.remove('selected','good','caution');if(options[i][0]===p.pick)b.classList.add('selected','good');else if(options[i][0]===v)b.classList.add('selected','caution')})
+}
+function showPosition(v){
+ revealed=true;positionMode=true;
+ const cs=candidateLines(),correct=cs.findIndex(c=>c.y===targetPosition()),answer=cs[correct].label;
+ $('positionFeedback').textContent=(v===correct?'いいね！ ':'')+'この場面の めやすは '+answer+'。';
+ $('targetText').textContent='黄色の 線を 見てね。';$('targetText').hidden=false;
+ $('coachDecision').textContent=[P().why,P().choiceAdvice?.[v],P().target].filter(Boolean).join(' ');
+ posButtons.forEach((b,i)=>{b.classList.remove('selected','good','caution');if(i===correct)b.classList.add('selected','good');else if(i===v)b.classList.add('selected','caution')});
+ render()
+}
+function choose(v){
+ if(!question)return;
+ if(isTransition()){chooseMove(options.findIndex(x=>x[0]===v));return}
+ directionFeedback(v);positionMode=true;revealed=false;$('positionFeedback').textContent='';$('targetText').hidden=true;posButtons.forEach(b=>b.classList.remove('selected','good','caution'));render()
+}
+function choosePosition(v){if(question&&positionMode)showPosition(v)}
+function chooseMove(j){
+ const p=P(),ok=j===p.correct;
+ revealed=true;positionMode=false;
+ $('feedback').textContent=(ok?'いいね！ ':'この場面は '+letters[p.correct]+'。 ')+p.child.why;
+ $('coachDecision').textContent=(j!==null&&!ok?p.advice[j]+' ':'')+p.why;
+ answerButtons.forEach((b,i)=>{b.classList.remove('selected','good','caution');if(i===p.correct)b.classList.add('selected','good');else if(i===j)b.classList.add('selected','caution')});
+ $('targetText').textContent='黄色の しるしを 見てね。';$('targetText').hidden=false;render();
+}
+$('reveal').onclick=()=>{if(question){if(isTransition())chooseMove(null);else{directionFeedback(null);showPosition(null)}}};
+function tick(now){
+ if(!playing)return;
+ if(last!==null){let i=Math.min(Math.floor(t),total()-1),old=t;t=Math.min(total(),t+Math.min(now-last,100)/duration(frames()[i],frames()[i+1])*Number($('speed').value));
+  if(!comparison&&$('auto').checked&&!pausedThisRun&&old<=pauseAt()&&t>=pauseAt()){openQuestion();return}}
+ last=now;if(t>=total()){pause();render();return}render();raf=requestAnimationFrame(tick)
+}
+function load(i){
+ pause();$('details').scrollTop=0;caseIndex=i;comparison=null;t=0;question=false;revealed=false;positionMode=false;pausedThisRun=false;shown='';
+ answerButtons.forEach((b,j)=>{
+  const label=P().child.options?.[j];
+  b.textContent=isTransition()?letters[j]+(label?' '+label:''):options[j][1]
+ });
+ makeStepList();
+ const links=(continuationPaths[i+1]||[]).map(number=>{
+  const item=document.createElement('li'),link=document.createElement('a');
+  link.href='#lesson-'+number;link.textContent=number+'. '+cases[number-1].child.title;
+  link.onclick=event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();location.hash='lesson-'+number;load(number-1);$('title').focus()
+  };
+  item.append(link);return item
+ });
+ $('continuationLinks').replaceChildren(...links);
+ $('pattern').value=i;$('title').textContent=(i+1)+'. '+P().child.title;
+ $('coach').open=false;$('coachIntro').textContent=P().title+'。 '+P().sub;$('coachDecision').textContent=P().why;
+ buttons.forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',j===i)});
+ const nav=$('patterns'),btn=buttons[i];if(btn&&nav.clientHeight){const top=btn.offsetTop-nav.offsetTop;if(top<nav.scrollTop||top+btn.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=Math.max(0,top-nav.clientHeight/3)}render()
+}
+$('play').onclick=()=>{
+ if(playing){pause();render();return}
+ if(t>=total()){if(comparison){t=0;shown='';}else load(caseIndex)}
+ if($('auto').checked&&!pausedThisRun&&pauseAt()===0){openQuestion();return}
+ if(question)$('details').scrollTop=0;question=false;revealed=false;shown='';playing=true;last=null;render();raf=requestAnimationFrame(tick)
+};
+function setCompare(mode){pause();$('details').scrollTop=0;comparison=mode;t=0;question=false;revealed=false;positionMode=false;pausedThisRun=mode!==null;shown='';makeStepList();render()}
+$('compareGood').onclick=()=>setCompare(null);$('compareBad').onclick=()=>setCompare('lowLine');$('compareRush').onclick=()=>setCompare('rush');
+$('restart').onclick=()=>comparison?setCompare(comparison):load(caseIndex);
+$('throwJump').onclick=()=>load(throwInCases[0]);$('runBehindJump').onclick=()=>load(runBehindCases[0]);$('buildupJump').onclick=()=>load(buildupCases[0]);$('transitionJump').onclick=()=>load(13);$('kickJump').onclick=()=>load(17);$('sideJump').onclick=()=>load(20);
+$('prev').onclick=()=>{pause();$('details').scrollTop=0;question=false;revealed=false;t=Math.max(0,Math.ceil(t)-1);pausedThisRun=t>pauseAt();shown='';render()};
+$('next').onclick=()=>{pause();if(!comparison&&!question&&$('auto').checked&&!pausedThisRun&&t<=pauseAt()&&Math.floor(t)+1>=pauseAt()){openQuestion();return}if(question)$('details').scrollTop=0;question=false;revealed=false;t=Math.min(total(),Math.floor(t)+1);shown='';render()};
+$('progress').oninput=e=>{pause();$('details').scrollTop=0;question=false;revealed=false;t=Number(e.target.value)/1000*total();pausedThisRun=t>pauseAt();shown='';render()};
+$('pattern').onchange=e=>load(Number(e.target.value));
+$('auto').onchange=()=>{question=false;revealed=false;shown='';render()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();render()}});
+function linkedLesson(){
+ const number=Number(location.hash.match(/^#lesson-(\d+)$/)?.[1]);
+ return Number.isInteger(number)&&number>=1&&number<=cases.length?number-1:null
+}
+window.addEventListener('hashchange',()=>{const i=linkedLesson();if(i!==null&&i!==caseIndex)load(i)});
+load(linkedLesson()??0);
+</script>
+</body>
+</html>
