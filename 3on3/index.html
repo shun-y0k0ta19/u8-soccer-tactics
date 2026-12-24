@@ -109,7 +109,7 @@ header h1{font-size:clamp(17px,2.1vw,27px);margin:0;line-height:1.25}
 <header><h1 id="formatTitle">8人サッカー｜守りから シュートへ</h1><a id="formatLink" href="./3on3/">3対3へ</a></header>
 <div class="mobile"><label for="pattern" class="sr-only">問題を えらぶ</label><select id="pattern" aria-label="問題を えらぶ"></select></div>
 <div class="layout">
-<aside class="side" aria-label="問題リスト"><div class="side-head"><h2>問題<span id="lessonCount"></span></h2><div class="jump-links" id="jumpLinks"><button type="button" id="throwJump">▶ スローイン（4問）</button><button type="button" id="runBehindJump">▶ 相手の 後ろへ（3問）</button><button type="button" id="buildupJump">▶ CBから パス（7問）</button><button type="button" id="transitionJump">▶ ボールを 取ったら（4問）</button> <button type="button" id="kickJump">▶ ゴールキック・パント（3問）</button> <button type="button" id="sideJump">▶ 外を 使う（9問）</button></div></div><div id="patterns" tabindex="0" aria-label="問題を えらぶ"></div></aside>
+<aside class="side" aria-label="問題一覧"><div class="side-head"><h2>問題一覧<span id="lessonCount"></span></h2><div class="jump-links" id="jumpLinks"><button type="button" id="throwJump">▶ スローイン（4問）</button><button type="button" id="runBehindJump">▶ 裏抜け（3問）</button><button type="button" id="buildupJump">▶ CBからのビルドアップ（7問）</button><button type="button" id="transitionJump">▶ 奪った直後の切り替え問題（4問）</button> <button type="button" id="kickJump">▶ ゴールキック・パントの課題（3問）</button> <button type="button" id="sideJump">▶ サイドを使った攻め方（9問）</button></div></div><div id="patterns" tabindex="0" aria-label="問題を選ぶ"></div></aside>
 <section class="panel"><div class="field-area" aria-label="フィールドと再生操作"><div class="pitchwrap">
 <svg id="pitch" class="pitch" viewBox="0 0 390 515" role="img" aria-label="8人対8人のサッカーコートと守備ライン。上が攻撃方向。">
 <defs>
@@ -199,12 +199,18 @@ const continuationPaths={};
 const sourceByFinish=new Map(Object.entries(continuationPaths).flatMap(([source,numbers])=>numbers.map(number=>[number,Number(source)])));
 const finishingCases=Object.values(continuationPaths).flat().sort((a,b)=>a-b).map(number=>number-1).filter(i=>!cases[i].linkedOnly);
 $('lessonCount').textContent=' · 全'+cases.filter(lesson=>!lesson.linkedOnly).length+'問';
-const patternGroups=smallSide?[['CBから シュートまで',cases.map((_,i)=>i)]]:[['スローイン',throwInCases],['外を 使う',sideAttackCases],['相手の 後ろへ',runBehindCases],['CBから パス',buildupCases],['中盤からシュート',finishingCases]];
+const patternGroups=smallSide?[['CBからの崩し',cases.map((_,i)=>i),'CBから シュートまで']]:[
+ ['スローイン',throwInCases],
+ ['サイドを使った攻め方',sideAttackCases,'外を 使う'],
+ ['裏抜け',runBehindCases,'相手の 後ろへ'],
+ ['CBからのビルドアップ',buildupCases,'CBから パス'],
+ ['中盤からシュート',finishingCases]
+];
 function addPattern(index,optionList,buttonList){
- const lesson=cases[index], title=(index+1)+'. '+lesson.child.title;
- const opt=document.createElement('option');opt.value=index;opt.textContent=title;optionList.append(opt);
- const button=document.createElement('button');
- button.textContent=title;
+ const lesson=cases[index], number=(index+1)+'. ';
+ const opt=document.createElement('option');opt.value=index;opt.textContent=number+lesson.child.title;optionList.append(opt);
+ const button=document.createElement('button'),sub=document.createElement('small');
+ button.textContent=number+lesson.title;sub.textContent=lesson.sub;button.append(sub);
  button.onclick=()=>load(index);buttonList.append(button);buttons[index]=button;
 }
 for(let i=0;i<cases.length;i++){
@@ -214,9 +220,9 @@ for(let i=0;i<cases.length;i++){
   addPattern(i,$('pattern'),$('patterns'));
   continue;
  }
- const [label,indices]=entry;
+ const [label,indices,mobileLabel=label]=entry;
  if(i!==indices[0])continue;
- const group=document.createElement('optgroup');group.label=label;$('pattern').append(group);
+ const group=document.createElement('optgroup');group.label=mobileLabel;$('pattern').append(group);
  const section=document.createElement('div'),heading=document.createElement('h3');
  section.className='pattern-group';heading.textContent=label;section.append(heading);$('patterns').append(section);
  indices.forEach(index=>addPattern(index,group,section));
